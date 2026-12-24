@@ -1,0 +1,93 @@
+name: Bug report
+description: Report an issue that should be fixed (avoid pasting giant AI-generated summaries or your issue may be closed/ignored)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the bug you encountered
+      placeholder: What happened?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Affected Agent / Module
+      description: Which agent or part of Keo OpenCode is affected?
+      options:
+        - Invoice Agent
+        - Core / Orchestrator
+        - Tools (File / Shell / Git)
+        - Email Agent
+        - Calling Agent
+        - Other
+    validations:
+      required: false
+
+  - type: input
+    id: keo-opencode-version
+    attributes:
+      label: Keo OpenCode version
+      description: What version or commit SHA of Keo OpenCode are you using?
+      placeholder: e.g., v0.1.0 or commit hash
+    validations:
+      required: false
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      description: Which Python version are you running?
+      placeholder: e.g., 3.11.9
+    validations:
+      required: false
+
+  - type: input
+    id: plugins
+    attributes:
+      label: Plugins / Model provider
+      description: What plugins, tools, or LLM provider/model are you using?
+      placeholder: e.g., OpenAI gpt-4o-mini, Ollama, etc.
+    validations:
+      required: false
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshot-or-link
+    attributes:
+      label: Screenshot / Error logs
+      description: Attach a screenshot, recording, or paste the relevant traceback (no API keys!)
+      placeholder: Drag and drop screenshot here or paste logs
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      description: What OS are you using?
+      placeholder: e.g., Parrot OS, Ubuntu 22.04, macOS, Windows 11
+    validations:
+      required: false
+
+  - type: input
+    id: terminal
+    attributes:
+      label: Terminal
+      description: What terminal are you using?
+      placeholder: e.g., Bash, Zsh, iTerm2, Windows Terminal
+    validations:
+      required: false
